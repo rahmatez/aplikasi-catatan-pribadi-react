@@ -1,49 +1,81 @@
-# Getting Started with Create React App
+# Aplikasi Catatan Pribadi
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplikasi web sederhana untuk mengelola catatan pribadi yang dibuat menggunakan React.js.
 
-## Available Scripts
+## Fitur
 
-In the project directory, you can run:
+### Kriteria Utama ✅
 
-### `npm start`
+1. **Menampilkan Daftar Catatan** - Aplikasi menampilkan daftar catatan dengan data awal yang disediakan
+2. **Menambahkan Catatan** - Pengguna dapat menambahkan catatan baru melalui form input
+3. **Menghapus Catatan** - Pengguna dapat menghapus catatan dengan tombol hapus
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Kriteria Opsional ✅
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Fitur Pencarian Catatan** - Pengguna dapat mencari catatan berdasarkan judul
+2. **Limit Karakter Judul** - Judul catatan dibatasi maksimal 50 karakter dengan counter
+3. **Fitur Arsip Catatan** - Pengguna dapat mengarsipkan/memindahkan catatan
 
-### `npm test`
+## Struktur Data
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Setiap catatan memiliki struktur sebagai berikut:
 
-### `npm run build`
+```javascript
+{
+  id: number | string,
+  title: string,
+  body: string,
+  archived: boolean,
+  createdAt: string,
+}
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Cara Menjalankan
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Install dependencies:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+```
 
-### `npm run eject`
+2. Jalankan aplikasi:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. Buka browser dan akses `http://localhost:3000`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Teknologi yang Digunakan
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- React.js
+- CSS3
+- JavaScript ES6+
 
-## Learn More
+## Struktur Komponen
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+NotesApp (Class Component)
+├── NotesSearch (Class Component)
+├── NotesInput (Class Component)
+├── NotesList (Functional Component)
+│   └── NoteItem (Functional Component)
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Cara Penggunaan
+
+1. **Menambah Catatan**: Isi form "Buat Catatan" dengan judul dan isi catatan, lalu klik tombol "Buat"
+2. **Mencari Catatan**: Gunakan kolom pencarian di header untuk mencari catatan berdasarkan judul
+3. **Mengarsipkan Catatan**: Klik tombol "Arsipkan" pada catatan aktif untuk memindahkannya ke arsip
+4. **Memindahkan dari Arsip**: Klik tombol "Pindahkan" pada catatan arsip untuk mengembalikannya ke catatan aktif
+5. **Menghapus Catatan**: Klik tombol "Delete" untuk menghapus catatan secara permanen
+
+## Fitur Detail
+
+- **Limit Karakter**: Judul catatan dibatasi maksimal 50 karakter dengan penampilan sisa karakter
+- **Responsive Design**: Aplikasi dapat digunakan di berbagai ukuran layar
+- **Real-time Search**: Pencarian dilakukan secara real-time saat mengetik
+- **Conditional Rendering**: Menampilkan pesan "Tidak ada catatan" jika tidak ada data
 
 ### Code Splitting
 
